@@ -13,9 +13,9 @@ These scripts are manual smoke/integration checks. They are not part of the Vite
 From `fetch-app/`:
 
 ```bash
-npx ts-node --esm scripts/manual/manual-tool-test.ts
-npx ts-node --esm scripts/manual/interaction-tool-verify.ts
-npx ts-node --esm scripts/manual/github-tool-verify.ts
+npx tsx scripts/manual/manual-tool-test.ts
+npx tsx scripts/manual/interaction-tool-verify.ts
+npx tsx scripts/manual/github-tool-verify.ts
 ```
 
 ## Notes

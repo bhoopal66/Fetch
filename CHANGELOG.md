@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`npm run dev`** — The dev script used `ts-node --esm`, which on Node 20+ can't map the source's `.js` import specifiers to `.ts` files and stopped with `ERR_MODULE_NOT_FOUND`. It now runs `tsx src/index.ts`, and `tsx` replaces `ts-node` as a dev dependency. The manual verification scripts use `npx tsx` too.
+
 ### Security
 
 - **whatsapp-web.js dependency chain** — `whatsapp-web.js` 1.34.8 (the latest release) pins `puppeteer` 24.38.0, so the vulnerable packages under it are lifted with npm `overrides`: `minimatch` 10.2.1 → 11.0.10, `glob` 10.5.0 → 15.0.0 (for `archiver-utils`), `basic-ftp` 5.3.1 → 6.2.6 (for `get-uri`) and `zod` 3.25.76 → 4.6.7 (for `chromium-bidi`). `npm audit --omit=dev` goes from 17 findings to 5, all one advisory: `extract-zip` has no fixed release, and the Docker image never runs it.
