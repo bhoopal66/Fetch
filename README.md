@@ -150,8 +150,9 @@ fetch harness uninstall github
 - Tool exposure is now intent-gated per turn (deterministic + heuristic), so conversational asks keep tool schemas minimized unless the request is clearly action-oriented.
 - The non-breaking `npm audit fix` updates have been applied in `fetch-app/package-lock.json`; there are no critical findings left.
 - `dockerode` is on 5.x, which drops the vulnerable `uuid` dependency.
-- `npm audit` still reports moderate and high findings in one upstream chain that needs a breaking change to clear: `whatsapp-web.js` → `puppeteer` / `archiver` (`basic-ftp`, `glob`, `minimatch`, `zod` and others). `npm audit fix --force` would *downgrade* `whatsapp-web.js` to 1.34.2, so don't use it.
-- Re-audit after each `whatsapp-web.js` update, and record the result in the changelog.
+- `whatsapp-web.js` 1.34.8 (the latest) pins `puppeteer` 24.38.0, so `fetch-app/package.json` uses `overrides` to lift the vulnerable packages under it: `minimatch` 11.0.10, `glob` 15.0.0 (for `archiver-utils`), `basic-ftp` 6.2.6 (for `get-uri`) and `zod` 4.6.7 (for `chromium-bidi`).
+- `npm audit` still reports one advisory with no fixed release anywhere: `extract-zip` (used by `@puppeteer/browsers` to unpack a downloaded Chrome). The Docker image never runs it, because it uses the system Chromium (`PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true`). Don't run `npm audit fix --force`: it would *downgrade* `whatsapp-web.js` to 1.34.2.
+- After each `whatsapp-web.js` update, re-audit and check whether the overrides are still needed. Drop any that the new version makes redundant.
 
 ## Workflow Automation
 

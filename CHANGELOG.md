@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **whatsapp-web.js dependency chain** — `whatsapp-web.js` 1.34.8 (the latest release) pins `puppeteer` 24.38.0, so the vulnerable packages under it are lifted with npm `overrides`: `minimatch` 10.2.1 → 11.0.10, `glob` 10.5.0 → 15.0.0 (for `archiver-utils`), `basic-ftp` 5.3.1 → 6.2.6 (for `get-uri`) and `zod` 3.25.76 → 4.6.7 (for `chromium-bidi`). `npm audit --omit=dev` goes from 17 findings to 5, all one advisory: `extract-zip` has no fixed release, and the Docker image never runs it.
+
 - **dockerode 5** — Upgraded `dockerode` from 4.0.12 to 5.0.1. The only change in 5.x is that session IDs come from Node's built-in `crypto.randomUUID()` instead of the `uuid` package, which clears the `uuid` advisory; the API is unchanged. It needs Node 14.17 or later (Fetch already requires Node 20).
 
 - **Dependencies** — Applied the non-breaking `npm audit fix` updates to `fetch-app/package-lock.json`. This clears the critical advisories in `basic-ftp`, `protobufjs` and `proxy-addr`, plus fixes for `axios`, `undici`, `ws`, `discord.js`, `body-parser`, `qs`, `follow-redirects`, `form-data`, `js-yaml` and others. `whatsapp-web.js` moves from 1.34.6 to 1.34.8, within the existing `^1.34.6` range. The findings that remain need breaking upgrades of `whatsapp-web.js` or `dockerode` (see README → Practical Setup Notes).
