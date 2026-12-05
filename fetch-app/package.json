@@ -42,7 +42,16 @@
     "vitest": "^4.0.18"
   },
   "overrides": {
-    "minimatch": "10.2.1"
+    "minimatch": "11.0.10",
+    "archiver-utils": {
+      "glob": "15.0.0"
+    },
+    "get-uri": {
+      "basic-ftp": "6.2.6"
+    },
+    "chromium-bidi": {
+      "zod": "4.6.7"
+    }
   },
   "optionalDependencies": {
     "@slack/bolt": "^4.1.0",
