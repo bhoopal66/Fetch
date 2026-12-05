@@ -148,9 +148,11 @@ fetch harness uninstall github
 - Use `fetch setup --install-harnesses` after changing harness enable flags.
 - `workspace_sync` only reports success when a push/publication is actually verifiable; otherwise it returns a clear actionable error.
 - Tool exposure is now intent-gated per turn (deterministic + heuristic), so conversational asks keep tool schemas minimized unless the request is clearly action-oriented.
-- Current `npm audit` may report high-severity findings from the `whatsapp-web.js` transitive tree (`archiver/glob/minimatch`).
-- This is an upstream dependency-chain issue; there is no safe non-breaking `npm audit fix` path in the current package line.
-- Track this in release notes/changelog and re-audit after each `whatsapp-web.js` update.
+- The non-breaking `npm audit fix` updates have been applied in `fetch-app/package-lock.json`; there are no critical findings left.
+- `npm audit` still reports moderate and high findings in two upstream chains that need a breaking change to clear:
+  - `whatsapp-web.js` → `puppeteer` / `archiver` (`basic-ftp`, `glob`, `minimatch`, `zod` and others). `npm audit fix --force` would *downgrade* `whatsapp-web.js` to 1.34.2, so don't use it.
+  - `dockerode` → `uuid`. The fix is dockerode 5, a major version.
+- Re-audit after each `whatsapp-web.js` or `dockerode` update, and record the result in the changelog.
 
 ## Workflow Automation
 

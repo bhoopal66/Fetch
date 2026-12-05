@@ -674,6 +674,10 @@ export class Bridge {
       logger.info('🎤 Processing voice note...');
 
       const media = await message.downloadMedia();
+      if (!media) {
+        logger.warn('Voice note media could not be downloaded');
+        return false;
+      }
 
       const buffer = Buffer.from(media.data, 'base64');
       const filename = media.filename || `voice-${Date.now()}.ogg`;

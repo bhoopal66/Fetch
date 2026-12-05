@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- **Dependencies** — Applied the non-breaking `npm audit fix` updates to `fetch-app/package-lock.json`. This clears the critical advisories in `basic-ftp`, `protobufjs` and `proxy-addr`, plus fixes for `axios`, `undici`, `ws`, `discord.js`, `body-parser`, `qs`, `follow-redirects`, `form-data`, `js-yaml` and others. `whatsapp-web.js` moves from 1.34.6 to 1.34.8, within the existing `^1.34.6` range. The findings that remain need breaking upgrades of `whatsapp-web.js` or `dockerode` (see README → Practical Setup Notes).
+
+### Fixed
+
+- **Voice notes** — A voice note whose media can't be downloaded is now skipped with a warning instead of throwing (`downloadMedia()` can return nothing; the newer `whatsapp-web.js` typings say so).
+
 ## [0.0.96] - 2026-02-20
 
 ### Changed
