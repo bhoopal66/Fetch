@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **dockerode 5** — Upgraded `dockerode` from 4.0.12 to 5.0.1. The only change in 5.x is that session IDs come from Node's built-in `crypto.randomUUID()` instead of the `uuid` package, which clears the `uuid` advisory; the API is unchanged. It needs Node 14.17 or later (Fetch already requires Node 20).
+
 - **Dependencies** — Applied the non-breaking `npm audit fix` updates to `fetch-app/package-lock.json`. This clears the critical advisories in `basic-ftp`, `protobufjs` and `proxy-addr`, plus fixes for `axios`, `undici`, `ws`, `discord.js`, `body-parser`, `qs`, `follow-redirects`, `form-data`, `js-yaml` and others. `whatsapp-web.js` moves from 1.34.6 to 1.34.8, within the existing `^1.34.6` range. The findings that remain need breaking upgrades of `whatsapp-web.js` or `dockerode` (see README → Practical Setup Notes).
 
 ### Fixed
