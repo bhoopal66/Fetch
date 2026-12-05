@@ -1,0 +1,24 @@
+{
+  "name": "extract-zip",
+  "version": "2.0.1-fetch.1",
+  "description": "extract-zip 2.0.1 with symlink containment fixes, vendored by Fetch (see README.md)",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "LICENSE",
+    "README.md"
+  ],
+  "author": "max ogden",
+  "license": "BSD-2-Clause",
+  "private": true,
+  "engines": {
+    "node": ">= 10.17.0"
+  },
+  "dependencies": {
+    "debug": "^4.1.1",
+    "get-stream": "^5.1.0",
+    "yauzl": "^2.10.0"
+  }
+}

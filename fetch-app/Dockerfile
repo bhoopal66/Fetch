@@ -18,8 +18,10 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-# Copy package files
+# Copy package files (vendor/ holds local packages package.json points at,
+# e.g. the patched extract-zip, so npm ci needs it)
 COPY fetch-app/package*.json ./
+COPY fetch-app/vendor ./vendor
 COPY VERSION ./VERSION
 
 # Install all dependencies (including devDependencies for build)
@@ -107,8 +109,9 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 WORKDIR /app
 
-# Copy package files
+# Copy package files (and vendor/, see the builder stage)
 COPY fetch-app/package*.json ./
+COPY fetch-app/vendor ./vendor
 
 # Install production dependencies only
 RUN npm ci --omit=dev
