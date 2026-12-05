@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **extract-zip** — `extract-zip` has two advisories (GHSA-jmr9-qjv8-65gv, GHSA-7pqw-9j4j-h8q3: symlink entries that escape the extraction folder) and no fixed release. `fetch-app/vendor/extract-zip` is 2.0.1 with three fixes: symlink targets must stay inside the folder, nothing is written over an existing path, and entry names with `..` or an absolute path are refused. An override (`"extract-zip": "$extract-zip"`) points `@puppeteer/browsers` at it, and the Dockerfile copies `vendor/` before `npm ci`. `npm audit --omit=dev` now reports 0.
 - **whatsapp-web.js dependency chain** — `whatsapp-web.js` 1.34.8 (the latest release) pins `puppeteer` 24.38.0, so the vulnerable packages under it are lifted with npm `overrides`: `minimatch` 10.2.1 → 11.0.10, `glob` 10.5.0 → 15.0.0 (for `archiver-utils`), `basic-ftp` 5.3.1 → 6.2.6 (for `get-uri`) and `zod` 3.25.76 → 4.6.7 (for `chromium-bidi`). `npm audit --omit=dev` goes from 17 findings to 5, all one advisory: `extract-zip` has no fixed release, and the Docker image never runs it.
 
 - **dockerode 5** — Upgraded `dockerode` from 4.0.12 to 5.0.1. The only change in 5.x is that session IDs come from Node's built-in `crypto.randomUUID()` instead of the `uuid` package, which clears the `uuid` advisory; the API is unchanged. It needs Node 14.17 or later (Fetch already requires Node 20).

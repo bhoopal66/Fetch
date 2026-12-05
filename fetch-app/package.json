@@ -21,6 +21,7 @@
     "chokidar": "^5.0.0",
     "dockerode": "^5.0.1",
     "dotenv": "^17.2.3",
+    "extract-zip": "file:vendor/extract-zip",
     "gray-matter": "^4.0.3",
     "jsdom": "^28.0.0",
     "nanoid": "^5.1.6",
@@ -51,7 +52,8 @@
     },
     "chromium-bidi": {
       "zod": "4.6.7"
-    }
+    },
+    "extract-zip": "$extract-zip"
   },
   "optionalDependencies": {
     "@slack/bolt": "^4.1.0",
